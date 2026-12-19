@@ -1,16 +1,16 @@
 {
   "name": "memdata-mcp",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "mcpName": "io.github.thelabvenice/memdata",
-  "description": "MCP server for MemData - persistent memory for AI agents",
+  "description": "Shared cloud memory for AI agents with citations and revision history.",
   "keywords": [
     "mcp",
     "model-context-protocol",
     "claude",
     "ai",
     "memory",
-    "semantic-search",
-    "embeddings"
+    "citations",
+    "shared-memory"
   ],
   "author": "The Lab Venice",
   "license": "MIT",
@@ -29,22 +29,23 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "vault/SKILL.md",
+    "vault/unpack.mjs",
     "README.md"
   ],
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test vault/package.test.mjs vault/http.test.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
-    "@x402/core": "^2.2.0",
-    "@x402/evm": "^2.2.0",
-    "@x402/fetch": "^2.2.0",
-    "viem": "^2.0.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
     "@types/node": "^25.1.0",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
     "typescript": "^5.0.0"
   },
   "engines": {
